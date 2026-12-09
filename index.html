@@ -34,12 +34,12 @@ html,body{height:100%}
 body{
   margin:0; background:var(--ink); color:var(--paper);
   font:400 1.0625rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;
+  display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
 .strata{position:fixed; right:-18vmax; bottom:-22vmax; width:80vmax; height:80vmax; pointer-events:none; opacity:.07; z-index:0}
 header,main,footer{position:relative; z-index:1; width:100%; max-width:46rem; margin:0 auto; padding:0 1.5rem}
-header{display:flex; justify-content:space-between; align-items:center; padding-top:1.5rem; padding-bottom:1.5rem}
+header{display:flex; justify-content:space-between; align-items:center; padding-top:clamp(.6rem,2vh,1.1rem); padding-bottom:clamp(.4rem,1.5vh,.9rem)}
 .brand{display:flex; align-items:center; gap:.6rem; color:var(--paper); text-decoration:none; font-weight:600; letter-spacing:.02em}
 .brand svg{width:2rem; height:2rem}
 .lang{display:flex; border:1px solid var(--line); border-radius:999px; padding:2px}
@@ -49,31 +49,31 @@ header{display:flex; justify-content:space-between; align-items:center; padding-
 }
 .lang button[aria-pressed="true"]{background:var(--sand); color:var(--ink)}
 .lang button:focus-visible,a:focus-visible{outline:2px solid var(--sand); outline-offset:3px}
-main{flex:1; display:flex; flex-direction:column; justify-content:center; padding-top:2rem; padding-bottom:3rem}
-.mark{width:clamp(5.5rem,16vw,7.5rem); height:auto; margin-bottom:2rem}
+main{flex:1; display:flex; flex-direction:column; justify-content:center; padding-top:clamp(.5rem,2vh,1.5rem); padding-bottom:clamp(.5rem,2vh,1.5rem)}
+.mark{width:clamp(3.25rem,min(14vw,11vh),6rem); height:auto; margin-bottom:clamp(.6rem,2.5vh,1.5rem)}
 .eyebrow{
-  display:inline-block; align-self:flex-start; margin:0 0 1rem;
+  display:inline-block; align-self:flex-start; margin:0 0 clamp(.4rem,1.5vh,.8rem);
   font-size:.75rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
   color:var(--sand); border-bottom:1px solid var(--line); padding-bottom:.35rem;
 }
 h1{
-  margin:0 0 .75rem; font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
-  font-weight:400; font-size:clamp(2.6rem,8vw,4.25rem); line-height:1.05; letter-spacing:-.01em; color:var(--paper);
+  margin:0; font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  font-weight:400; font-size:clamp(2.1rem,min(8vw,8vh),4rem); line-height:1.05; letter-spacing:-.01em; color:var(--paper);
+  margin-bottom:clamp(.3rem,1.2vh,.6rem);
 }
-.tagline{margin:0 0 1.5rem; font-family:Georgia,"Iowan Old Style",Palatino,serif; font-style:italic; font-size:clamp(1.2rem,3.2vw,1.45rem); line-height:1.4; color:var(--sand)}
-.lead{margin:0 0 2.25rem; max-width:36rem; color:var(--paper)}
-.facts{list-style:none; margin:0 0 2.5rem; padding:1.5rem 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; border-top:1px solid var(--line)}
-.facts strong{display:block; font-family:Georgia,Palatino,serif; font-weight:400; font-size:clamp(1.6rem,4.5vw,2.1rem); color:var(--sand); line-height:1.1; margin-bottom:.3rem}
-.facts span{display:block; font-size:.875rem; line-height:1.4; color:var(--muted)}
-.note{margin:0 0 .5rem; color:var(--muted)}
-.contact{margin:0}
+.tagline{margin:0 0 clamp(.6rem,2vh,1.2rem); font-family:Georgia,"Iowan Old Style",Palatino,serif; font-style:italic; font-size:clamp(1.05rem,min(3.2vw,3vh),1.4rem); line-height:1.35; color:var(--sand)}
+.lead{margin:0 0 clamp(.8rem,3vh,1.75rem); max-width:36rem; color:var(--paper); font-size:clamp(.95rem,2.2vh,1.0625rem); line-height:1.55}
+.facts{list-style:none; margin:0 0 clamp(.8rem,3vh,1.75rem); padding:clamp(.7rem,2.2vh,1.25rem) 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.6rem,2vw,1.25rem); border-top:1px solid var(--line)}
+.facts strong{display:block; font-family:Georgia,Palatino,serif; font-weight:400; font-size:clamp(1.3rem,min(4.5vw,4vh),2rem); color:var(--sand); line-height:1.1; margin-bottom:.2rem}
+.facts span{display:block; font-size:clamp(.75rem,1.8vh,.875rem); line-height:1.35; color:var(--muted)}
+.note{margin:0 0 .3rem; color:var(--muted); font-size:clamp(.875rem,2vh,1rem)}
+.contact{margin:0; font-size:clamp(.875rem,2vh,1rem)}
 .contact a{color:var(--sand); text-decoration:none; border-bottom:1px solid var(--sand-soft)}
 .contact a:hover{color:var(--paper); border-color:var(--paper)}
-footer{padding-top:1.25rem; padding-bottom:1.75rem; font-size:.8125rem; color:var(--muted); border-top:1px solid var(--line)}
+footer{padding-top:clamp(.5rem,1.5vh,.9rem); padding-bottom:clamp(.6rem,2vh,1.1rem); font-size:.8125rem; color:var(--muted); border-top:1px solid var(--line)}
 @media (max-width:540px){
-  .facts{grid-template-columns:1fr; gap:1rem}
-  .facts li{display:flex; align-items:baseline; gap:.75rem}
-  .facts strong{min-width:6.5rem; margin:0}
+  body{line-height:1.5}
+  header,main,footer{padding-left:1.25rem; padding-right:1.25rem}
 }
 @media (prefers-reduced-motion:no-preference){
   main>*{animation:rise .7s ease-out both}
